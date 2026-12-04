@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AppVersion;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class AppVersionController extends Controller
 {
@@ -37,7 +38,7 @@ class AppVersionController extends Controller
             'force_update_ios' => 'required|boolean',
             'url_android' => 'nullable|string',
             'url_ios' => 'nullable|string',
-            'tema_navidad' => 'nullable|boolean',
+            'tema_activo' => ['nullable', Rule::in(AppVersion::TEMAS)],
         ]);
 
         $version->update($validated);
@@ -118,7 +119,7 @@ class AppVersionController extends Controller
             'force_update_ios' => 'nullable|boolean',
             'url_android' => 'nullable|string',
             'url_ios' => 'nullable|string',
-            'tema_navidad' => 'nullable|boolean',
+            'tema_activo' => ['nullable', Rule::in(AppVersion::TEMAS)],
         ]);
 
         $version = AppVersion::updateOrCreate(

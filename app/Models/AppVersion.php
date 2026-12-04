@@ -24,13 +24,15 @@ class AppVersion extends Model
         'force_update_ios',
         'url_android',
         'url_ios',
-        'tema_navidad',
+        'tema_activo',
     ];
 
     protected $casts = [
         'force_update' => 'boolean',
         'force_update_android' => 'boolean',
         'force_update_ios' => 'boolean',
-        'tema_navidad' => 'boolean',
     ];
+
+    /** Valores válidos de `tema_activo`: qué diseño de temporada muestran las apps. */
+    public const TEMAS = ['ninguno', 'navidad', 'ano_nuevo'];
 }
