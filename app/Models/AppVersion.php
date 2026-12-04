@@ -24,11 +24,13 @@ class AppVersion extends Model
         'force_update_ios',
         'url_android',
         'url_ios',
+        'tema_navidad',
     ];
 
     protected $casts = [
         'force_update' => 'boolean',
         'force_update_android' => 'boolean',
         'force_update_ios' => 'boolean',
+        'tema_navidad' => 'boolean',
     ];
 }
